@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>
+BlaBlaGym
+</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+	<link href="https://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet"> 
+	
+	
+	
+	
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.10.1/themes/base/jquery-ui.css" />
+<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
+<script src="http://code.jquery.com/ui/1.10.1/jquery-ui.js"></script>
+<script>
+$(function () {
+$("#datepicker").datepicker();
+});
+</script>
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</head>
+
+
+
+    
+    <body>
+        <div id="MenuSup">
+        
+         <div id="logo">
+          <img src="images/logo2.png" alt="logo"/>
+         </div>
+        
+        
+        
+            <ul>
+                <li><a href="index.html">Inicio</a></li>   
+                <li><a href="monitores.html">Buscar monitor</a></li>
+                <li><a href="gym.html">Buscar gymnasio</a></li>
+                <li><a href="#">Log in</a></li>
+                <li><a href="#">Registrarse</a></li>
+            </ul>
+   </div>
+   
+    <div id="content">  
+      
+      <div id="one">
+      
+      <div id="imagenmonitor">
+      <img src="images/top.jpg" class="top1">
+      </div>
+      
+      <div id="buscargym">
+          <h2> Busca una clase en gimnasio </h2>
+          <form id="formmonitor">
+          <label for="so">Ciudad</label> <br/>
+               <select id="Ciudad" name="Ciudad">
+               <option value="" selected="selected">- selecciona -</option>
+               <option value="Valencia">Valencia</option>
+               <option value="Alboraia">Alboraia</option>
+               <option value="Aldaia">Aldaia</option>
+               <option value="Mislata">Mislata</option>
+               </select>
+          <input type="submit" name="buscargym" value="buscargym" />
+          <a href="gym.html"> BUSCAR GIMNASIOS </a>
+          </form>
+      </div>
+      
+      </div>
+      
+      
+      
+      
+      
+      <div id="two">
+      
+      <div id="imagengym">
+      <img src="images/middle.jpg" class="top2">
+      </div>
+      
+          <div id="buscarclase">
+          <h2> Buscar monitor para clase colectiva </h2>
+          
+        <form id="buscarmonitor">
+        <table>
+        <tr>
+        <td>
+        <div id="datepicker"></div>
+        </td>
+        <td>
+          <select id="Clase" name="clase">
+               <option value="" selected="selected">- selecciona -</option>
+               <option value="BodyPump">BodyPump</option>
+               <option value="BodyCombat">BodyCombat</option>
+               <option value="Spinning">Spinning</option>
+               <option value="Yoga">Yoga</option>
+               <option value="Aerobic">Aerobic</option>
+               <option value="Step">Step</option>
+               <option value="GAP">GAP</option>
+               <option value="Otros">Otros</option>
+               </select>
+        </td>
+        <td>
+          <input type="submit" name="buscarmonitor" value="buscarmonitor" />
+        </td>
+        <td>
+          <a href="monitores.html">BUSCAR MONITORES</a>
+        </td>
+        </tr>
+        </table>
+          </form>
+          </div>
+    
+        </div>
+      
+      </div>
+      
+      
+   
+        
+    
+        
+    </body>
+
+
+</html>
+
+

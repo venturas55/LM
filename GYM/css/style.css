@@ -1,0 +1,140 @@
+/* CSS is how you can add style to your website, such as colors, fonts, and positioning of your
+   HTML content. To learn how to do something, just try searching Google for questions like
+   "how to change link color." */
+
+*{
+  margin:1px;
+  padding:1px;
+  
+  }
+  
+  h2{
+    border:dashed 2px green;
+    }
+  
+  
+  
+.tabla {
+  width: 1040px;
+  border: 2px solid blue;
+}
+.tabla th, .tabla td {
+  border: 1px solid #000;
+}
+
+table td:first-child {
+	width: 50%;
+}
+
+table td:nth-child {
+	width: 100px;
+}
+
+
+
+table tr:hover {
+  background: #FFFF66;
+}
+    
+
+body {
+  text-align:center;
+  background-image: url("../images/fondo2.jpg");
+  /*background-color:#F781BE;
+  background-size: 100% 100%;  
+  background-position: center center;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  font-family: arial, 'Indie Flower', cursive;*/
+  
+}
+
+#MenuSup{
+  z-index:15;
+  background: #FA58D0;
+  width:100%;
+  border:dashed 2px blue;
+  position:fixed;
+  text-align:center;
+  }
+
+
+#content{
+  position:relative;
+  top:80px;
+  }
+  
+#two #top {
+  
+    width:200px;
+    max-width:200px;
+}
+  
+
+
+#logo{
+  float:left;
+  
+  }
+#MenuSup li{
+  display:inline;
+  }
+  
+#MenuSup li:hover{
+border:solid 3px #DF01A5;
+}
+  
+  
+#one{
+  width:100%;
+  text-align:center;
+  float:left;
+  border:dashed 3px orange;
+  top:50px;
+  }
+
+#two{
+  width:100%;
+  text-align:center;
+  float:left;
+  border:dashed 3px orange;
+  top:50px;
+  }
+  
+#buscarclase{
+  width:100%;
+  border:dashed 3px white;
+  /*display: table-cell;
+
+  vertical-align: middle;*/
+  display: table;
+
+  }
+  
+#buscarmonitor{
+  width:100%;
+  display: table-cell;
+	vertical-align: middle;
+  border:dashed 3px black;
+  vertical-align: middle;
+
+  }
+  
+
+  
+
+  
+
+
+
+
+@media print {
+body { font-size: 10pt }
+}
+@media screen {
+body { font-size: 19px }
+}
+@media screen, print {
+body { line-height: 1.2 }
+}

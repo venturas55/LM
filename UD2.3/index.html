@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Formulario</title>
+<style type="text/css">
+</style>
+</head>
+
+<body bgcolor="#FFFFFF">
+    
+    
+<p> Dese de alta en nuestra Base de datos <br> </p>    
+        
+    
+   <FORM action="http://ncoge.com/phps/formulario.php" method="post" name="frm" > 
+       <table> 
+        <tr>
+            <td rowspan="3"> 
+            
+            
+                <fieldset>
+                    <legend> <strong> Datos personales  </strong></legend>
+    
+                                    Nombre:<input type="text" name="txtnombre" id="txtnombre" value="">
+                                    <br>
+                                    Apellido: <input type="text" name="txtapellido" id="txtapellido">
+                                    <br>
+                                    Correo: <input type="text" name="txtcorreo" id="txtcorreo">
+                                    <br>
+                                    Hobbies: <textarea id="hobbies" name="txthobbies" cols="60" rows="3"></textarea>
+                                    <br>
+                                    Sexo: <input type="radio" name="txtsexo" value="hombre" checked="checked" /> Hombre
+                                    <input type="radio" name="txtsexo" value="mujer" /> Mujer
+                                    <br><br>
+                </fieldset>
+            
+            </td>
+            
+             <td> 
+            
+                <fieldset>
+                    <legend> <strong> Idiomas </strong> </legend>
+                    Puntua de 1 a 5 tu nivel de idiomas: <br />
+                                
+                                
+            
+                                        Ingles: &nbsp;&nbsp;&nbsp;<input type="radio" name="ingles" value="1"  /> 1
+                                                <input type="radio" name="txtingles" value="2" /> 2
+                                                 <input type="radio" name="txtingles" value="3" checked="checked" /> 3
+                                                 <input type="radio" name="txtingles" value="4" /> 4
+                                                 <input type="radio" name="txtingles" value="5" /> 5 <br>
+                    
+                                        Frances: <input type="radio" name="txtfrances" value="1"  /> 1
+                                                <input type="radio" name="txtfrances" value="2" /> 2
+                                                <input type="radio" name="txtfrances" value="3" checked="checked" /> 3
+                                                <input type="radio" name="txtfrances" value="4" /> 4
+                                                <input type="radio" name="txtfrances" value="5" /> 5  <br>
+                
+                
+                                        Aleman: <input type="radio" name="txtaleman" value="1"  /> 1
+                                                <input type="radio" name="txtaleman" value="2" /> 2
+                                                 <input type="radio" name="txtaleman" value="3" checked="checked" /> 3
+                                                 <input type="radio" name="txtaleman" value="4" /> 4
+                                                 <input type="radio" name="txtaleman" value="5" /> 5 <br>
+            </fieldset>
+             
+            
+            </td>
+        </tr>
+        
+        
+        <tr> 
+            <td>   
+                
+               
+                    <fieldset>
+                        <legend> <strong> Manejo de los siguientes programas</strong></legend>    
+                        
+                        <table>
+                        <tr>
+                            <td>
+                            Writer:<input name="txtwriter" type="checkbox" value="writer">
+                            </td>
+                            <td>
+                            Base: <input name="txtbase" type="checkbox" value="base">
+                            </td>
+                        </tr>
+                            
+                        <tr>
+                            <td>
+                              Calc: <input name="txtcalc" type="checkbox" value="calc">
+                            </td>    
+                            <td>
+                            Impress: <input name="txtimpress" type="checkbox" value="impress">
+                            </td>
+                       </tr>    
+            
+                        </table>
+                    
+                    </fieldset>
+                
+                
+               
+             </td>
+        </tr>
+        
+        
+        <tr>
+            <td> 
+            
+            
+            
+                
+            <fieldset>
+                <legend> <strong> Trabajo con el siguiente sistema operativo </strong> </legend>
+                    <select id="so" name="txtso"> 
+                            <option value="" selected="selecciona"> - Selecciona</option>
+                            <option value="windows"> Windows </option>
+                            <option value="linux"> Linux </option>
+                            <option value="android"> Android </option>
+                            <option value="ios"> IOS </option>
+                            <option value="otro"> Otros... </option>
+                    </select>
+            </fieldset>    
+    
+          
+            </td>
+        </tr>
+           
+           
+           <tr>
+                        
+               <td colspan="2"> 
+                               <div align="center">  
+                                                <input type="reset" name="limpiar" value="Reiniciar" />
+                                                <input type="image" name="enviar" id="button" src="go.png" title="enviar">
+                                     </div> 
+                </td>
+           </tr>
+           
+    </table>
+       
+    
+                         
+     </FORM>
+    
+    <!- value es el valor que se pasa por POST y name la variable a la que hay que hacer referencia en PHP>
+    
+<br>
+
+</body>
+</html> 

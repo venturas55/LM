@@ -1,0 +1,404 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Generic Page - Massively by HTML5 UP</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-loading">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Samples</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Inicio</a></li>
+							<li ><a href="formacion.html">Formacion</a></li>
+							<li><a href="experiencia.html">Experiencia</a></li>
+							<li><a href="cursos.html">Cursos</a></li>
+							<li><a href="otros.html">Otros</a></li>
+							<li><a href="videos.html">Videos</a></li>
+							<li  class="active"><a href="varios.html">Varios</a></li>
+							<li><a href="contacto.html">Contacto</a></li>
+						</ul>
+
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+
+
+	<!-- Preformatted Code -->
+									<h2>Preformatted</h2>
+									<pre><code>
+									
+/*
+ * FALLOS: 1.- AL CAMBIAR EL LOGO DE LA FICHA DE UN PLAYER DURANTE EL JUEGO, EL TABLERO MANTIENE LAS FICHAS YA COLOCADAS CON EL LOGO VIEJO
+ *         2.- CORREGIR ERROR ENTRADA ERRONEA POR TECLADO  INT/CHAR  
+ *         3.-
+ *         4.-     
+ */
+package conecta4;
+import java.util.*;
+
+/**
+ *
+ * @author venturas
+ */
+ 
+public class Conecta4 {
+    public static void main(String[] args) {  //PLAYER 1 ES X. PLAYER 2 ES 0.
+        Scanner entrada = new Scanner(System.in);
+        char[][] matriz = new char[6][7];
+        int[][] indices= new int[4][2];
+        int[] marcador= new int[2];   //marcador[0] es player 1 y marcador[1] es Payer2
+        char []config=new char[5];      //creamos un vector de configuracion para char
+        int []confign=new int[5];       //creamos un vector de configuracion para int
+        confign[0]=2;        // max score, indica la puntuacion limite para ganar la partida
+        config[1]='X';      // Logo player1, indica el simbolo para la ficha del player 1
+        config[2]='O';      // Logo player2, indica el simbolo para la ficha del player 2
+        config[3]=' ';      //Background, indica el fondo del tablero
+        config[4]='|';      //Border, indica si se desea borde en cada fila/columna
+        boolean newgame;
+        int ganador;
+        int columna;  //podria definirse como short
+        int jugador=1;
+    
+    do{ 
+    iniciar(matriz,config[3]);      //iniciamos tablero
+    marcador[0]=0;                   //iniciamos marcadores
+    marcador[1]=0;                  //iniciamos marcadores
+    System.out.println("BIENVENIDO A CONECTA4 V3.0");
+    System.out.println("Puede pulsar 9 en cualquier momento para acceder al menu de configuración");
+
+    while(llena(matriz,config)==false && marcador[0]<confign[0] && marcador[1]<confign[0]){
+        System.out.flush();
+        mostrar(marcador,config,confign);
+        mostrar(matriz,config);
+            
+            if(jugador==1){
+                System.out.println("TURNO del JUGADOR 1. Introduzca columna donde desee introducir ficha.");
+                columna=entrada.nextInt();
+                if (columna==9){
+                       menu(config,confign);
+                       mostrar(marcador,config,confign);
+                       mostrar(matriz,config);}
+                echaficha(matriz,columna,jugador,config);
+                jugador=2;              //pasamos turno al otro jugador
+                }
+            else{
+                System.out.println("TURNO del JUGADOR 2. Introduzca columna donde desee introducir ficha.");
+                columna=entrada.nextInt();
+                 if (columna==9){
+                       menu(config,confign);
+                       mostrar(marcador,config,confign);
+                       mostrar(matriz,config);}
+                echaficha(matriz,columna,jugador,config);
+                jugador=1;              //pasamos turno al otro jugador
+                }   
+          
+            ganador=comprobar(matriz,indices,config);
+
+          
+             switch(ganador){
+                case 0:    //No pasa nada, pero sigue la partida, sigue en el bucle echando fichas...
+                    break;
+                case 1:
+                    System.out.println("Punto para el jugador " + ganador + "!!!!");
+                    marcador[0]++;
+                    mostrar(matriz,config);
+                    System.out.println("Se eliminará el conecta4 logrado por el jugador " + ganador);
+                    eliminarconecta(matriz,indices,config);
+                    break;
+                case 2:
+                    System.out.println("Punto para  el jugador " + ganador + "!!!!");
+                    marcador[1]++;
+                    mostrar(matriz,config);
+                    System.out.println("Se eliminará el conecta4 logrado por el jugador " + ganador);
+                    eliminarconecta(matriz,indices,config);
+                    break;
+                default:  //Este caso no se dará nunca
+                    break;
+            }    
+    }
+
+    mostrar(marcador,config,confign);
+        
+    if(marcador[0]>marcador[1])
+        System.out.println("EL GANADOR ES EL JUGADOR 1");
+    else if(marcador[0]==marcador[1])
+        System.out.println("HA HABIDO UN EMPATE!!");
+    else
+        System.out.println("EL GANADOR ES EL JUGADOR 2");
+        
+        
+        
+    newgame=nuevapartida();
+        
+    }while(newgame);
+    
+        System.out.println("GRACIAS POR USAR CONNECTA4 V2.0");
+}
+
+    static int comprobar(char [][]matriz,int[][] indices, char []config){     //devolvera 0 si no hay ganador, 1 si gana el player 1, y 2 si gana el player 2
+    
+    
+        
+    for(int i=0;i<3;i++)        //comprobamos diagonales en direccion abajo y derecha
+        for(int j=0;j<=3;j++){
+            if(matriz[i][j]==matriz[i+1][j+1] && matriz[i+1][j+1]==matriz[i+2][j+2] && matriz[i+2][j+2]==matriz[i+3][j+3] && matriz[i][j]==config[1]){
+                obtenerD(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 1;}
+            if(matriz[i][j]==matriz[i+1][j+1] && matriz[i+1][j+1]==matriz[i+2][j+2] && matriz[i+2][j+2]==matriz[i+3][j+3] && matriz[i][j]==config[2]){
+                obtenerD(indices,i,j);
+                return 2;}
+        }
+    
+     for(int i=0;i<3;i++)  //comprobamos diagonales en direccion abajo y izquierda
+        for(int j=6;j>=3;j--){
+            if(matriz[i][j]==matriz[i+1][j-1] && matriz[i+1][j-1]==matriz[i+2][j-2] && matriz[i+2][j-2]==matriz[i+3][j-3] && matriz[i][j]==config[1]){
+                obtenerI(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 1;}
+            if(matriz[i][j]==matriz[i+1][j-1] && matriz[i+1][j-1]==matriz[i+2][j-2] && matriz[i+2][j-2]==matriz[i+3][j-3] && matriz[i][j]==config[2]){
+                obtenerI(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 2;}
+         }
+     
+     
+     for (int i=0;i<6;i++) //comprobamos horizontales
+         for(int j=0;j<=3;j++){
+             if(matriz[i][j]==matriz[i][j+1] && matriz[i][j+1]==matriz[i][j+2] && matriz[i][j+2]==matriz[i][j+3] && matriz[i][j]==config[1]){
+                obtenerH(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 1;}
+             if(matriz[i][j]==matriz[i][j+1] && matriz[i][j+1]==matriz[i][j+2] && matriz[i][j+2]==matriz[i][j+3] && matriz[i][j]==config[2]){
+                obtenerH(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 2;}
+          }
+     
+     for (int i=0;i<3;i++)   // comprobamos verticales
+         for (int j=0;j<=6;j++){
+             if(matriz[i][j]==matriz[i+1][j] && matriz[i+1][j]==matriz[i+2][j] && matriz[i+2][j]==matriz[i+3][j] && matriz[i][j]==config[1]){
+                obtenerV(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 1;}
+             if(matriz[i][j]==matriz[i+1][j] && matriz[i+1][j]==matriz[i+2][j] && matriz[i+2][j]==matriz[i+3][j] && matriz[i][j]==config[2]){
+                obtenerV(indices,i,j);      //se actualiza los indices donde esta el conecta4 que hay que eliminar
+                return 2;}
+         }
+     
+     return 0;  // Todavia no hay ganador y se puede seguir echando fichas.
+
+    }
+
+    static void echaficha(char[][]matriz, int columna, int player,char []config){ //SE INDICA LA COLUMNA DONDE SE ECHA LA FICHA, DE 1 A 7, MAS INTUITIVO PARA EL JUGADOR
+     Scanner entrada = new Scanner(System.in);
+        columna=columna-1; //SE TRADUCE AL INDICE DE COLUMNA, QUE AL EMPEZAR EN 0 (POCO INTUITIVO PARA EL JUGADOR) SE RESTA 1.
+        char ficha;
+        boolean llena=false;
+     
+     
+        
+       while((columna<0 || columna>6)){       //COMPROBAMOS QUE LA COLUMNA ES CORRECTA DE 1 A 7. FALTA COMPROBAR QUE ESTE LLENA
+            System.out.println("Por favor introduzca un numero de columna valido jugador " + player);
+            columna=entrada.nextInt();
+            columna=columna-1; // volvemos a traducir la nueva columna introducida
+           
+     }
+       
+        if (matriz[0][columna]==config[1] || matriz[0][columna]==config[2])
+            llena=true;
+        
+       while(llena==true){  
+       System.out.println("Columna llena. Por favor introduzca un numero de columna valido jugador " + player);
+            columna=entrada.nextInt();
+            columna=columna-1; // volvemos a traducir la nueva columna introducida
+            if (matriz[0][columna]==config[1] || matriz[0][columna]==config[2])     //volvemos a comprobar la columna
+                llena=true;                                                //si esta llena sigue true
+            else
+                llena=false;                                            //corregimos valor si no esta llena
+            
+       }
+     
+     if (player==1)
+             ficha=config[1];
+     else
+            ficha=config[2];
+     for(int i=5;i>=0;i--)                  //EMPIEZA DESDE ABAJO Y
+         if(matriz[i][columna]==config[3]){         //CUANDO ENCUENTRE HUECO, 
+             matriz[i][columna]=ficha;     //PLANTA UNA X O UN 0 SEGUN PROCEDA            
+             break;}                        //Y SE SALE DEL FOR
+   }    
+
+    static void iniciar(char [][]matriz,char config){
+        for (int i=0;i<matriz.length;i++) 
+            for (int j = 0; j<matriz[0].length; j++) 
+                matriz[i][j]=config;
+      }
+     
+    static void mostrar(char [][]matriz,char []config){
+        for (int i=0;i<matriz.length;i++) {
+            for (int j = 0; j<matriz[0].length; j++) 
+                System.out.print(config[4]+" "+matriz[i][j]);
+        System.out.println(config[4]);   
+        }  
+        //System.out.println("  1  2  3  4  5  6  7");   
+
+    }
+       
+    static void mostrar(int[] marcador,char []config,int []confign){
+        System.out.println("-----------------------------------");
+        System.out.print("|    "+config[1]+"         SCORE        "+config[2]+"     |");
+        System.out.println("   First player to reach "+confign[0]+" points wins");
+        System.out.println("|  PLAYER 1    " + marcador[0] + " : " + marcador[1] + "    PLAYER 2  |");
+        System.out.println("-----------------------------------");
+       }
+ 
+    static boolean nuevapartida(){
+       Scanner entrada = new Scanner(System.in);
+       char c;
+       System.out.println("Para jugar otra partida pulse la tecla S");
+       
+       c = entrada.next().charAt(0);
+       
+        if (c=='S' || c=='s')
+               return true;
+        else
+               return false;
+  }
+
+    static void eliminarconecta(char[][] matriz,int[][] indices,char []config){
+        for(int j=0;j<4;j++){
+            for(int i=indices[j][0];i>0;i--)
+                matriz[i][indices[j][1]]=matriz[i-1][indices[j][1]];
+            matriz[0][indices[j][1]]=config[3];
+       }  
+       }
+       
+    static void obtenerD(int[][] conecta4,int i, int j){
+           conecta4[0][0]=i; conecta4[0][1]=j;
+           conecta4[1][0]=i+1; conecta4[1][1]=j+1;
+           conecta4[2][0]=i+2; conecta4[2][1]=j+2;
+           conecta4[3][0]=i+3; conecta4[3][1]=j+3;
+       }
+    
+    static void obtenerI(int[][] conecta4,int i, int j){
+           conecta4[0][0]=i; conecta4[0][1]=j;
+           conecta4[1][0]=i+1; conecta4[1][1]=j-1;
+           conecta4[2][0]=i+2; conecta4[2][1]=j-2;
+           conecta4[3][0]=i+3; conecta4[3][1]=j-3;
+       }
+    
+    static void obtenerH(int[][] conecta4,int i, int j){
+           conecta4[0][0]=i; conecta4[0][1]=j;
+           conecta4[1][0]=i; conecta4[1][1]=j+1;
+           conecta4[2][0]=i; conecta4[2][1]=j+2;
+           conecta4[3][0]=i; conecta4[3][1]=j+3;
+       }
+    
+    static void obtenerV(int[][] conecta4,int i, int j){
+           conecta4[0][0]=i; conecta4[0][1]=j;
+           conecta4[1][0]=i+1; conecta4[1][1]=j;
+           conecta4[2][0]=i+2; conecta4[2][1]=j;
+           conecta4[3][0]=i+3; conecta4[3][1]=j;
+       }
+            
+    static boolean llena(char[][] matriz,char []config){
+        if((matriz[0][0]==config[1] || matriz[0][0]==config[2]) && (matriz[0][1]==config[1] || matriz[0][1]==config[2]) && (matriz[0][2]==config[1] || matriz[0][2]==config[2]) && (matriz[0][3]==config[1] || matriz[0][3]=='O') && (matriz[0][4]==config[1] || matriz[0][4]==config[2]) && (matriz[0][5]==config[1] || matriz[0][5]==config[2]) && (matriz[0][6]==config[1] || matriz[0][6]==config[2]))    
+            return true; // Matriz llena, no se puede seguir la partida  
+        return false;
+    }   
+    
+    static void menu(char []config,int []confign){
+        Scanner en = new Scanner(System.in);
+        int opc=9;
+        
+        do{
+        System.out.println("Menu de CONFIGURACION");
+        System.out.println("1. Pulse 1 para cambiar la puntuación necesaria para ganar. Actualmente: " +confign[0]);
+        System.out.println("2. Pulse 2 para cambiar el simbolo de la ficha del jugador 1. Actualmente: " +config[1]);
+        System.out.println("3. Pulse 3 para cambiar el simbolo de la ficha del jugador 2. Actualmente: " +config[2]);
+        System.out.println("4. Pulse 4 para cambiar el simbolo del fondo de pantalla. Actualmente: " +config[3]);
+        System.out.println("5. Pulse 5 para cambiar el simbolo del borde de tablero. Actualmente: " +config[4]);
+        System.out.println("0. Pulse 0 para volver al juego");
+        
+        opc=en.nextInt();
+        
+        switch(opc){
+            case 1:
+                System.out.println("Introduzca nueva puntuación necesaria para ganar");
+                confign[0]=en.nextInt(); break; 
+            case 2:
+                System.out.println("Introduzca nuevo simbolo de la ficha del jugador 1");
+                config[1]=en.next().charAt(0); break;
+            case 3:
+                System.out.println("Introduzca nuevo simbolo de la ficha del jugador 2");
+                config[2]=en.next().charAt(0); break;
+            case 4:
+                System.out.println("Introduzca nuevo fondo de tablero");
+                config[3]=en.next().charAt(0); break;
+            case 5:
+                System.out.println("Introduzca nuevo borde de tablero");
+                config[4]=en.next().charAt(0); break;
+            default:break;
+        }
+
+        }while(opc!=0);
+           
+    }
+    
+    }
+
+
+
+
+
+</code></pre>
+
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="https://twitter.com/AdrianDeHaro" class="icon alt fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="https://facebook.com/VeNtUraS55" class="icon alt fa-facebook"><span class="label">Facebook</span></a></li>
+									<li><a href="https://instagram.com/venturas55" class="icon alt fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="https://www.youtube.com/user/venturas55/videos?disable_polymer=1" class="icon alt fa-youtube"><span class="label">Youtube</span></a></li>
+									<li><a href="https://bitbucket.org/adriandeharo" class="icon alt fa-github"><span class="label">GitHub</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/skel.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
